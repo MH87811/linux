@@ -2,8 +2,9 @@
 
 ## وضعیت سند
 
-- Status: `DRAFT`
-- Approval: `PENDING_OWNER_APPROVAL`
+- Status: ‍‍`APPROVED‍`
+- Approval: `OWNER_APPROVED`
+- Approval Date: 2026-12-03
 - Source: `Project/CURRICULUM_CORRECTION_AUDIT.md`
 - Purpose: ثبت تصمیم‌های پیشنهادی مالک پروژه پیش از اصلاح اسناد برنامهٔ درسی
 - No curriculum changes are authorized by this draft.
@@ -14,21 +15,21 @@
 
 | ID | موضوع | گزینهٔ پیشنهادی | وضعیت |
 |---|---|---|---|
-| DC-01 | سلسله‌مراتب منابع | C | PROPOSED |
-| DC-02 | ترتیب درون‌فازی | A | PROPOSED |
-| DC-03 | قاعدهٔ CORE برای Head-item | C | PROPOSED |
-| DC-04 | دو موضوع مرزی | B | PROPOSED |
-| DC-05 | ثبت Umbrella | A | PROPOSED |
-| DC-06 | سیاست 27 موضوع SUPPLEMENTARY | A | PROPOSED |
-| DC-07 | طرح‌وارهٔ رجیستری | A | PROPOSED |
-| DC-08 | نشانه‌گذاری Anchor | A | PROPOSED |
-| DC-09 | اصطلاحات پوشش | A | PROPOSED |
-| DC-10 | سیاست تکرار موضوعات | A، با اصلاحات | PROPOSED |
-| DC-11 | دامنه و پیش‌نیازها | A | PROPOSED |
-| DC-12 | پیشرفت تاریخی | A | PROPOSED |
-| DC-13 | مرز محتوای MASTER | A | PROPOSED |
-| DC-14 | Prompt Library و Gateها | A، با اصلاحات | PROPOSED |
-| DC-15 | اجازهٔ اعمال تغییرات | A | PROPOSED |
+| DC-01 | سلسله‌مراتب منابع | C | APPROVED |
+| DC-02 | ترتیب درون‌فازی | A | APPROVED |
+| DC-03 | قاعدهٔ CORE برای Head-item | C | APPROVED |
+| DC-04 | دو موضوع مرزی | B | APPROVED |
+| DC-05 | ثبت Umbrella | A | APPROVED |
+| DC-06 | سیاست 27 موضوع SUPPLEMENTARY | A | APPROVED |
+| DC-07 | طرح‌وارهٔ رجیستری | A | APPROVED |
+| DC-08 | نشانه‌گذاری Anchor | A | APPROVED |
+| DC-09 | اصطلاحات پوشش | A | APPROVED |
+| DC-10 | سیاست تکرار موضوعات | A، با اصلاحات | APPROVED |
+| DC-11 | دامنه و پیش‌نیازها | A | APPROVED |
+| DC-12 | پیشرفت تاریخی | A | APPROVED |
+| DC-13 | مرز محتوای MASTER | A | APPROVED |
+| DC-14 | Prompt Library و Gateها | A، با اصلاحات | APPROVED |
+| DC-15 | اجازهٔ اعمال تغییرات | A | APPROVED |
 
 ## 2. جزئیات تصمیم‌ها
 
