@@ -2,14 +2,17 @@
 
 ## وضعیت سند
 
-- Status: ‍‍`APPROVED‍`
+- Status: `APPROVED`
 - Approval: `OWNER_APPROVED`
 - Approval Date: 2026-12-03
+- Approved Decisions: DC-01 تا DC-15 (هر 15 تصمیم)
+- Approval Evidence: دستور اجرای صریح مالک در تاریخ 2026-12-03 و commit مبنای `0db0289ebcdd8aaf4cfe70880324b48af44b634d`
 - Source: `Project/CURRICULUM_CORRECTION_AUDIT.md`
-- Purpose: ثبت تصمیم‌های پیشنهادی مالک پروژه پیش از اصلاح اسناد برنامهٔ درسی
-- No curriculum changes are authorized by this draft.
+- Purpose: ثبت تصمیم‌های مالک پروژه پیش از اصلاح اسناد برنامهٔ درسی
+- Authorization Scope: اجرای اصلاحات مصوب بخش E گزارش ممیزی، با رعایت قواعد بخش 3 و فهرست موارد باز بخش 5
+- Not Authorized: `LOCK_STATE: LOCKED`، Phase Planning و تولید هر محتوای آموزشی
 
-> هیچ‌یک از پیشنهادهای این سند تا زمان تأیید صریح مالک، تصمیم مصوب محسوب نمی‌شوند.
+> هر 15 تصمیم اکنون مصوب‌اند. عبارت «انتخاب پیشنهادی» در بخش‌های بعد به معنای گزینهٔ تأییدشدهٔ مالک است و متن گزینه‌ها دست‌نخورده مانده است. جزئیات اجرایی‌ای که بدون ابداع ترجیح مالک تعیین‌شدنی نبود، در بخش 5 به‌عنوان مورد باز ثبت می‌شود و مصوب فرض نمی‌شود.
 
 ## 1. تصمیم‌های پیشنهادی
 
@@ -268,20 +271,27 @@ Project Instructions نیز باید با این سلسله‌مراتب هما�
 
 ## 4. وضعیت فعلی تصمیم‌ها
 
-تمام 15 تصمیم در وضعیت `PROPOSED` هستند.
+تمام 15 تصمیم (DC-01 تا DC-15) در وضعیت `APPROVED` هستند و تأیید مالک `OWNER_APPROVED` ثبت شده است. تاریخ ثبت تأیید 2026-12-03 است.
 
-تأیید مسیر کلی ساخت این سند به معنی تأیید تک‌تک تصمیم‌ها نیست.
-
-هیچ تغییری در فایل‌های زیر مجاز نیست تا تصمیم‌های مربوط به آن‌ها تأیید شوند:
+فایل‌های زیر پس از این تأیید مجاز به اصلاح‌اند (طبق DC-15 و بخش E گزارش ممیزی):
 
 - `CURRICULUM_REGISTRY.md`
 - `PROJECT_STATE.md`
 - `TOPIC_CLASSIFICATION_MATRIX.md`
 - `TOPIC_CLASSIFICATION_MATRIX.csv`
-- `RECONCILIATION_AUDIT_REPORT.md`
+- `RECONCILIATION_AUDIT_REPORT.md` (فقط یادداشت سرصفحه)
 - `PROMPT_LIBRARY.md`
 - `PROJECT_CONTEXT.md`
-- Project Instructions
+- `OWNER_DECISIONS.md` (ثبت اجرا)
+- Project Instructions (خارج از مخزن؛ جداگانه و فقط با اقدام واقعی)
 
-**Next step:** Review and explicitly approve or modify the proposed DC-01 through DC-15 decisions.
+فایل‌های زیر تغییر نمی‌کنند:
+
+- `ORIGINAL_ROADMAP.md`
+- `MASTER_CHECKLIST.md`
+- `LEARNING_STANDARDS.md`
+
+قفل برنامهٔ درسی مرحلهٔ مستقل بعدی است و نیازمند تأیید جداگانهٔ مالک است.
+
+**Next step:** پس از نهایی‌سازی رجیستری، تأیید جداگانهٔ مالک برای Curriculum Lock Gate.
 
