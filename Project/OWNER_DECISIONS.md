@@ -295,3 +295,93 @@ Project Instructions نیز باید با این سلسله‌مراتب هما�
 
 **Next step:** پس از نهایی‌سازی رجیستری، تأیید جداگانهٔ مالک برای Curriculum Lock Gate.
 
+## 5. ثبت اجرا (Implementation Record)
+
+تاریخ اجرا: 2026-12-03. شاخهٔ کاری: `approved/curriculum-reconciliation`. هیچ موضوعی حذف، ادغام، تغییر نام یا جابه‌جا نشد؛ هر 891 شناسه ثابت ماند؛ همهٔ موضوع‌ها `NOT_STARTED` ماندند و `LOCK_STATE` برابر `UNLOCKED` است.
+
+### 5.1 وضعیت اجرای هر تصمیم
+
+| تصمیم | وضعیت اجرا | کجا اجرا شد | نکته |
+|---|---|---|---|
+| DC-01 | IMPLEMENTED_WITH_OPEN_ITEMS | رجیستری §۱؛ Prompt 01 §2؛ `PROJECT_CONTEXT.md` §8 | Project Instructions خارج از مخزن اصلاح **نشد** (OI-01) |
+| DC-02 | IMPLEMENTED | رجیستری §۶ | 11 وارونگی ثبت شد؛ ترتیب MASTER پذیرفته شد |
+| DC-03 | IMPLEMENTED_WITH_OPEN_ITEMS | ماتریس §۴ و بخش 5.2 همین سند | بازبینی تک‌به‌تک؛ دامنهٔ بازبینی فقط 9 مورد (OI-03، OI-10) |
+| DC-04 | IMPLEMENTED | ماتریس؛ بخش 5.3 | Anchor دقیقاً `MSEC:P02-05` و `MSEC:P12-02` |
+| DC-05 | IMPLEMENTED | رجیستری ضمیمهٔ C | 23 Umbrella با Anchor-of-record بخش |
+| DC-06 | IMPLEMENTED_WITH_OPEN_ITEMS | ماتریس و رجیستری (`Necessity`) | مقادیر از پیشنهاد B.۹ ممیزی (OI-09)؛ هم‌طبقه‌سازی مجموعهٔ AUR (OI-05) |
+| DC-07 | IMPLEMENTED | رجیستری §۲، §۳ و ردیف‌ها | شناسه‌ها ثابت؛ `Class` ستون جدا؛ `S` فقط برای آینده؛ `RETIRED` تعریف شد |
+| DC-08 | IMPLEMENTED | ماتریس §۳؛ رجیستری §۳ | 6 ردیف `PT`/`§` مهاجرت کردند؛ یکدست‌سازی فرزندان Umbrella باز است (OI-04) |
+| DC-09 | IMPLEMENTED | رجیستری §۳ و ضمیمهٔ B | برچسب‌های `COVERED*` در مرجع جاری حذف شدند؛ گزارش قدیمی فقط یادداشت منسوخ‌شدن گرفت |
+| DC-10 | IMPLEMENTED_WITH_OPEN_ITEMS | رجیستری ضمیمهٔ A؛ ستون `RG` ماتریس | 44 گروه؛ 3 canonical مصوب؛ بازبینی هم‌پوشانی واقعی در Phase Planning (OI-02) |
+| DC-11 | IMPLEMENTED_WITH_OPEN_ITEMS | رجیستری ضمیمه‌های E و F | PA-1..PA-6 فقط پیشنهاد؛ به MASTER و ماتریس اضافه نشدند (OI-06، OI-08) |
+| DC-12 | IMPLEMENTED | رجیستری ضمیمهٔ D؛ ستون `Legacy Claim` | 59 ادعا → 63 آیتم `CLAIMED_UNVERIFIED`؛ وضعیت‌ها تغییر نکرد |
+| DC-13 | IMPLEMENTED | رجیستری §۵ | MASTER دست‌نخورده؛ نکتهٔ خط 15 در OI-07 |
+| DC-14 | IMPLEMENTED_WITH_OPEN_ITEMS | Prompt 01 §10A و §11؛ Prompt 02/03/06؛ `PROJECT_STATE.md` | Project Instructions اصلاح نشد (OI-01) |
+| DC-15 | IMPLEMENTED | همهٔ فایل‌های مجاز | فقط فایل‌های فهرست‌شده در §4 تغییر کردند |
+
+### 5.2 بازبینی تک‌به‌تک 9 مورد Head-item (DC-03)
+
+معیار: `CORE` یعنی آیتم MASTER به‌تنهایی کل دامنهٔ موضوع اصلی را آن‌طور که رودمپ نام برده (با قیود آن) بپوشاند و آیتم‌های هم‌بخش تعمیق اختیاری باشند. وجود واژهٔ `Fundamentals` یا `Concept` به‌تنهایی دلیل نبود. اطمینان مواردی که طبقه‌شان تغییر کرد `M` گذاشته شد تا مالک تأیید کند؛ ارتقای خودکار انجام نشد.
+
+| آیتم | موضوع اصلی | طبقهٔ قبلی | طبقهٔ نهایی | Anchor | اطمینان نهایی | دلیل |
+|---|---|---|---|---|---|---|
+| P03-01-01 Signal Concept | O03-01 Signalها | CORE (M) | EXPANDED | MSEC:P03-01 | M | موضوع اصلی «Signalها» عنوان کلی و جمع است. آیتم‌های هم‌بخش (Generation، Delivery، Handling، Default Actions، Mask، Pending و 8 Signal مشخص) جزء دامنهٔ همان عنوان‌اند، نه تعمیق اختیاری؛ `Signal Concept` فقط تعریف را می‌پوشاند. `Signal Handler` در رودمپ اصلی موضوع جدا (O03-02) دارد و CORE می‌ماند. |
+| P09-06-01 RAID Fundamentals | O09-07 RAID | CORE (M) | EXPANDED | MSEC:P09-06 | M | موضوع اصلی «RAID» یک سرفصل کامل در کنار LVM و ext4 است. سطوح RAID (0/1/5/6/10)، Software RAID، `mdadm` و Recovery جزء همان دامنه‌اند؛ `RAID Fundamentals` فقط مفهوم و هدف را می‌پوشاند. |
+| P12-03-01 Backup Fundamentals | O12-03 Backup | CORE (M) | EXPANDED | MSEC:P12-03 | M | «Backup» در رودمپ اصلی کل موضوع است. انواع Backup، ابزار، خودکارسازی و اعتبارسنجی جزء دامنهٔ آن‌اند؛ `Backup Fundamentals` فقط ورودی مفهومی است. |
+| P12-04-01 Recovery Fundamentals | O12-04 Recovery | CORE (M) | EXPANDED | MSEC:P12-04 | M | «Recovery» کل موضوع بازیابی است. انواع Recovery و Recovery Testing جزء دامنهٔ آن‌اند؛ `Recovery Fundamentals` فقط مقدمه است. |
+| P13-01-04 cgroups Fundamentals | O13-01 cgroups | CORE (H) | EXPANDED | MSEC:P13-01 | M | «cgroups» شامل نسخه‌های v1/v2 و محدودیت‌های CPU/Memory/I-O است که آیتم‌های جدا دارند و جزء دامنهٔ نام‌برده‌اند؛ `cgroups Fundamentals` فقط مفهوم را می‌پوشاند. بخش P13-01 با O13-02 (Namespaces) مشترک است؛ عضویت آیتم‌ها با Anchor `ORIG:` هر آیتم تعیین می‌شود. |
+| P13-06-01 Kubernetes Fundamentals | O13-05 Kubernetes Foundations | CORE (H) | EXPANDED | MSEC:P13-06 | M | «Kubernetes Foundations» در رودمپ اصلی مجموعهٔ مفاهیم پایه را می‌گوید (Control Plane تا kubectl)، یعنی کل بخش P13-06؛ آیتم `Kubernetes Fundamentals` فقط مقدمه است. |
+| P15-01-01 Kernel Module Fundamentals | O15-01 Kernel Modules | CORE (H) | EXPANDED | MSEC:P15-01 | M | «Kernel Modules» شامل بارگذاری/حذف، `lsmod`/`modprobe`/`insmod`/`rmmod`/`modinfo`، وابستگی و پارامتر است که جزء دامنهٔ نام‌برده‌اند؛ `Kernel Module Fundamentals` فقط مقدمه است. |
+| P15-03-01 eBPF Fundamentals | O15-03 eBPF (مقدماتی) | CORE (H) | CORE | ORIG:O15-03 | H | قید «(مقدماتی)» در رودمپ اصلی دامنه را سطح مقدماتی تعریف می‌کند؛ `eBPF Fundamentals` همان پوشش مقدماتی است و به‌تنهایی نمایندهٔ موضوع اصلی است. 11 آیتم دیگر (Verifier، Maps، Helpers، Hooks، XDP و ...) EXPANDED با Anchor `ORIG:O15-03` می‌مانند و عمقشان از دامنه بیشتر است (`scope_flag = DEPTH_EXCEEDS_SCOPE`). |
+| P15-04-01 Performance Analysis Fundamentals | O15-04 Performance Analysis | CORE (M) | EXPANDED | MSEC:P15-04 | M | «Performance Analysis» در فاز Advanced Linux کل موضوع (Profiling، `perf`، Flame Graphs، Tracing) است؛ `Performance Analysis Fundamentals` فقط مقدمه است. تصمیم DC-04 به DC-03 واگذار کرده بود. |
+
+نتیجه: 8 مورد به `EXPANDED` تغییر کرد و 1 مورد (`P15-03-01`) `CORE` ماند.
+
+### 5.3 اجرای DC-04
+
+| آیتم | طبقهٔ قبلی | طبقهٔ جدید | Anchor | اطمینان |
+|---|---|---|---|---|
+| P02-05-03 `systemd Initialization` | CORE (M) | EXPANDED | `MSEC:P02-05` | H (تصمیم مالک) |
+| P12-01-05 `Service Administration` | CORE (M) | EXPANDED | `MSEC:P12-02` | H (تصمیم مالک) |
+| P15-04-01 `Performance Analysis Fundamentals` | CORE (M) | EXPANDED | `MSEC:P15-04` | M (از DC-03) |
+
+### 5.4 اثر عددی
+
+| کمیت | قبل | بعد |
+|---|---|---|
+| CORE | 196 | 186 |
+| EXPANDED | 668 | 678 |
+| SUPPLEMENTARY | 27 | 27 |
+| اطمینان H / M | 778 / 113 | 777 / 114 |
+| موضوع اصلی با Umbrella | 13 | 23 |
+| موضوع اصلی با نگاشت موضوعی | 185 | 175 |
+
+اعداد قبلی در `CURRICULUM_CORRECTION_AUDIT.md` به‌عنوان مشخصات تاریخی بدون تغییر مانده‌اند.
+
+### 5.5 موارد باز (Open Items)
+
+هیچ‌کدام تصمیم‌شده فرض نشده‌اند. ستون «مانع قفل» پیشنهاد اجراکننده است و تصمیم نهایی با مالک است.
+
+| OI | موضوع | وضعیت | مانع قفل |
+|---|---|---|---|
+| OI-01 | Project Instructions (خارج از مخزن) اصلاح نشد؛ متن پیشنهادی در بخش 5.6 | باز | YES |
+| OI-02 | DC-10: بازبینی هم‌پوشانی واقعی گروه‌های RG در Phase Planning (21 گروه `PROPOSED`، 15 گروه `OPEN`) | باز | NO |
+| OI-03 | DC-03 فقط 9 مورد را شامل می‌شد؛ آیتم‌های مشابه بازبینی نشدند: P09-04-01 `Swap Space`، P09-05-01 `Logical Volume Management`، P13-01-05 `Linux Namespaces`، P14-03-01 `Linux Capabilities`، P14-04-01 `Linux Auditing`، P06-04-09 `Systemd Journal` و ... | باز | OWNER_DECIDES |
+| OI-04 | Anchor فرزندان EXPANDED موضوع‌های Umbrella قدیمی `ORIG:` مانده؛ ده آیتم تغییرکرده `MSEC:` دارند (طبق متن DC-04). یکدست‌سازی تصمیم نشده | باز | NO |
+| OI-05 | مجموعهٔ AUR/PKGBUILD/Build Tools: دو SUPPLEMENTARY و یک EXPANDED؛ هم‌طبقه‌سازی تصمیم نشد (27 موضوع باید بمانند) | باز | OWNER_DECIDES |
+| OI-06 | وابستگی‌های رو به جلو (AUR → P05-05؛ eBPF پیش از Tracing؛ Compose پیش از Container Runtime؛ HTTPS بدون TLS؛ YAML) در طراحی فاز بررسی شود | باز | NO |
+| OI-07 | مرز پارس MASTER: خط 15 (عنوان سند) در فهرست خطوط غیرآموزشی مصوب نبود؛ ثبت شد | باز | NO |
+| OI-08 | PA-1..PA-6 هنوز تأیید مستقل نشده‌اند؛ هیچ شناسهٔ S داده نشد و به MASTER اضافه نشدند | باز | NO |
+| OI-09 | مقادیر `Necessity` 27 موضوع از پیشنهاد ممیزی گرفته شد؛ دامنهٔ P12-01-02 و P12-01-07 هنوز تعریف نشده | باز | OWNER_DECIDES |
+| OI-10 | اطمینان 8 طبقهٔ تغییرکرده در DC-03 برابر M است تا مالک اعمال معیار را تأیید کند | باز | OWNER_DECIDES |
+| OI-11 | تأیید G1 و G2 پیش از تعریف توکن‌ها انجام شد (`PRE_PROTOCOL`)؛ G3 فقط `COMPLETED_PENDING_APPROVAL` است | باز | YES |
+
+### 5.6 متن پیشنهادی برای Project Instructions (اعمال نشده)
+
+جایگزین بندهای 1 و 2 اصول اصلی:
+
+```text
+1. ORIGINAL_ROADMAP.md defines the original learning scope, the 15 canonical phases and the original topic order. MASTER_CHECKLIST.md is its detailed decomposition and expansion. TOPIC_CLASSIFICATION_MATRIX is the authority for classification (CORE, EXPANDED, SUPPLEMENTARY), anchors and relationships. CURRICULUM_REGISTRY.md is the authority for identifiers, learning status and LOCK_STATE.
+2. Never silently remove, merge, reorder or redefine curriculum topics. Do not enter any gate (see the Gate Protocol in PROMPT_LIBRARY.md) without the owner's explicit message naming it.
+```
+
