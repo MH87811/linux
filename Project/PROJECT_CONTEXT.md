@@ -128,13 +128,26 @@ Use real experiments to answer these questions.
 ## 8. Curriculum Integrity
 
 The approved 15-phase Linux Engineering roadmap
-is the authoritative learning structure.
+(ORIGINAL_ROADMAP.md) is the authoritative learning structure:
+it defines the original scope, the 15 phases and the original
+topic order.
 
 Do not change its phase order or remove topics.
 
+MASTER_CHECKLIST.md is the detailed decomposition and expansion
+of that roadmap. TOPIC_CLASSIFICATION_MATRIX.* records, for every
+MASTER topic, whether it is CORE, EXPANDED or SUPPLEMENTARY and
+which original topic it is anchored to. CURRICULUM_REGISTRY.md
+holds the permanent identifiers, learning status and LOCK_STATE.
+These roles follow owner decision DC-01 (option C).
+
 Supplementary topics may be introduced when
 they are required for complete understanding,
-but they must be identified separately.
+but they must be identified separately. Topics that already exist
+in MASTER_CHECKLIST.md and extend the original roadmap carry the
+class SUPPLEMENTARY and keep their identifiers. Topics outside
+MASTER_CHECKLIST.md are recorded as PROPOSED_ADDITION and need
+individual owner approval before any identifier is assigned.
 
 ## 9. Educational Philosophy
 

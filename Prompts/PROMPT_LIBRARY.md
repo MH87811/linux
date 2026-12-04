@@ -50,10 +50,29 @@ This IS:
   mechanisms, interfaces, and real-world behavior.
 
 ==================================================
-2. AUTHORITATIVE CURRICULUM
+2. SOURCE HIERARCHY AND CURRICULUM
 ==================================================
 
-The file MASTER_CHECKLIST.md is the authoritative curriculum.
+Source roles (owner decision DC-01, option C):
+
+- ORIGINAL_ROADMAP.md defines the original learning scope,
+  the 15 canonical phases and the original topic order.
+- MASTER_CHECKLIST.md is the detailed decomposition and
+  expansion of that scope. It is never edited by this project's
+  workflow.
+- TOPIC_CLASSIFICATION_MATRIX.* is the authority for
+  classification (CORE, EXPANDED, SUPPLEMENTARY), anchors and
+  relationships between MASTER topics and the original roadmap.
+- CURRICULUM_REGISTRY.md is the authority for identifiers,
+  learning status and LOCK_STATE. Its Class and Anchor columns
+  must match the matrix and it must record the matrix hash.
+- PROJECT_CONTEXT.md and LEARNING_STANDARDS.md provide learner
+  context and educational standards.
+- PROMPT_LIBRARY.md defines the operating process and must stay
+  consistent with the roles above and with the Gate Protocol.
+
+Wherever this library says "the checklist", it means the topics
+registered in CURRICULUM_REGISTRY.md.
 
 You MUST:
 
@@ -74,9 +93,14 @@ Every checklist item must be covered explicitly.
 If a topic requires multiple explanations or subtopics,
 expand it without replacing the original checklist item.
 
-If a necessary prerequisite is missing from the checklist,
-identify it as a supplementary topic. Do not silently alter
-the authoritative curriculum.
+If a necessary prerequisite is missing from MASTER_CHECKLIST.md,
+record it as a PROPOSED_ADDITION. Do not assign a topic
+identifier (Pxx-yy-Szz), add it to any registry or matrix, or
+teach it until the owner approves it individually.
+
+The class SUPPLEMENTARY applies only to topics that already exist
+in MASTER_CHECKLIST.md and extend ORIGINAL_ROADMAP.md. Their
+identifiers never change; Class and Necessity are separate fields.
 
 ==================================================
 3. LANGUAGE AND PRESENTATION
@@ -300,14 +324,116 @@ WRITTEN
 REVIEW_REQUIRED
 AUDIT_PASSED
 FINALIZED
+RETIRED
+
+RETIRED is used only for an owner-approved removal or merge;
+the identifier is kept. Learning status is separate from
+LOCK_STATE (UNLOCKED or LOCKED), which belongs to the whole
+curriculum and changes only through the Gate Protocol.
 
 Do not mark a topic as complete without evidence.
+
+==================================================
+10A. GATE PROTOCOL
+==================================================
+
+Seven gates control the project. No gate is entered or approved
+automatically.
+
+Gate status values: NOT_ENTERED, ENTERED,
+COMPLETED_PENDING_APPROVAL, APPROVED, INVALIDATED.
+
+The gate ledger lives in PROJECT_STATE.md (GATE_STATE). Claude may
+set a gate to ENTERED and COMPLETED_PENDING_APPROVAL. Only an
+explicit owner message can set APPROVED. Claude never writes an
+approval on the owner's behalf and never infers a token.
+
+Owner tokens (each is a separate owner message; Claude records it
+verbatim with its date in the ledger):
+
+  ENTER G<n>                       enter a gate
+  APPROVE G<n> @<commit7>          approve a completed gate
+  LOCK @<commit7> registry=<12hex> approve G4 and set LOCKED
+  ENTER G5 P<xx>                   start planning one phase
+  APPROVE G6 P<xx> plan=<12hex>    approve one phase plan
+  ENTER G7 P<xx> part <n>          produce one approved part
+
+Hash rules:
+
+- The ledger stores the SHA-256 of every governed file for each
+  approved gate. PROJECT_STATE.md itself is not governed.
+- Before any gate action Claude recomputes the hashes. If any
+  governed file differs from the ledger, the affected gate and
+  every later gate become INVALIDATED. Claude stops, reports the
+  files, and waits for re-approval. It never repairs a mismatch.
+- The registry Class and Anchor columns must equal the matrix.
+  A divergence invalidates G3 and every later gate.
+- Approval binds to the commit named in the token.
+
+Gates:
+
+G1 Curriculum reconciliation
+  Entry:    draft registry exists; ORIGINAL and MASTER hashes recorded.
+  Artifacts: TOPIC_CLASSIFICATION_MATRIX.csv and .md; reconciliation
+            audit reports; mapping of every original topic.
+  Exit:     totals reconcile (phases, sections, topics, classes);
+            every original topic mapped or its limitation recorded.
+            Status COMPLETED_PENDING_APPROVAL; token APPROVE G1.
+  Governed: ORIGINAL_ROADMAP.md, MASTER_CHECKLIST.md, matrix files.
+
+G2 Explicit owner approval
+  Entry:    G1 APPROVED; ENTER G2.
+  Artifacts: OWNER_DECISIONS.md listing every decision.
+  Exit:     every decision has a selected option, Status APPROVED,
+            Approval OWNER_APPROVED, approval date. Token APPROVE G2.
+  Governed: G1 files plus OWNER_DECISIONS.md.
+
+G3 Registry finalization
+  Entry:    G2 APPROVED; ENTER G3.
+  Allowed:  only the changes the owner approved, only in files the
+            decisions authorize. No LOCKED state.
+  Artifacts: registry, matrix, PROJECT_STATE.md, PROMPT_LIBRARY.md,
+            PROJECT_CONTEXT.md, implementation record with open items.
+  Exit:     validation passes (IDs unchanged and unique; 15 phases,
+            85 sections, all topics; class totals equal the matrix;
+            every original topic mapped; every Umbrella has a valid
+            section anchor; repetition-group fields consistent;
+            registry equals matrix; prompts match the hierarchy;
+            no educational content). Token APPROVE G3.
+  Governed: G2 files plus registry, PROMPT_LIBRARY.md,
+            PROJECT_CONTEXT.md.
+
+G4 Curriculum lock
+  Entry:    G3 APPROVED; hashes valid; no open item marked BLOCKS_LOCK;
+            ENTER G4.
+  Allowed:  set LOCK_STATE LOCKED; record the registry hash.
+  Exit:     token LOCK @<commit7> registry=<12hex>.
+  After lock: changing an identifier, topic, class or order needs a
+            new owner decision and a repeat of G3 and G4.
+
+G5 Phase planning (one phase at a time)
+  Entry:    LOCK_STATE LOCKED; hashes valid; ENTER G5 P<xx>.
+  Artifacts: a phase plan following Prompt 03 with its own hash.
+            No chapter content.
+  Exit:     COMPLETED_PENDING_APPROVAL.
+
+G6 Phase-plan approval
+  Entry:    G5 completed for that phase.
+  Exit:     token APPROVE G6 P<xx> plan=<12hex>. The approval is void
+            if the plan or the registry changes.
+
+G7 Content production
+  Entry:    G6 APPROVED for that phase; hashes valid;
+            ENTER G7 P<xx> part <n> for every part.
+  Allowed:  only the approved part; Prompts 04 to 08 apply.
 
 ==================================================
 11. WORKFLOW
 ==================================================
 
-Follow this workflow:
+Follow this workflow. Steps E to L belong to Gate 7. Before step A,
+read GATE_STATE in PROJECT_STATE.md, verify the ledger hashes, and
+stop if the current gate does not allow the requested work.
 
 A. Read project documents.
 B. Plan the requested phase.
@@ -323,7 +449,9 @@ K. Produce PDF if the environment supports reliable
    PDF generation.
 L. Update PROJECT_STATE.md.
 
-Never skip approval gates.
+Never enter a gate without the owner's explicit message naming that
+gate (see 10A). Never treat an earlier approval as approval for a
+later gate.
 
 Never sacrifice completeness to fit a single response.
 
@@ -352,24 +480,31 @@ technical accuracy, and curriculum coverage.
 
 ---
 
-# PROMPT 02: PROJECT INITIALIZATION AND CURRICULUM LOCK
+# PROMPT 02: PROJECT INITIALIZATION (DRAFT REGISTRY)
 
-Run this once after adding the project reference files.
+Run this once after adding the project reference files. It creates a
+DRAFT registry only. It does not lock the curriculum (Gate 4).
+
+Precondition: CURRICULUM_REGISTRY.md and PROJECT_STATE.md must not
+exist. If either exists, stop, report their hashes, and do not
+overwrite them. Use the reconciliation or validation workflow instead.
 
 ```text
 Initialize the Linux Engineering Study Series project.
 
 First, inspect all available project documents:
 
+- ORIGINAL_ROADMAP.md (required)
 - MASTER_CHECKLIST.md
 - LEARNING_STANDARDS.md
 - PROJECT_CONTEXT.md
-- PROJECT_STATE.md
-- The original Linux roadmap, if provided.
+- PROJECT_STATE.md, if it exists
+- TOPIC_CLASSIFICATION_MATRIX.* and any audit reports, if they exist
 
 Your first task is NOT writing educational content.
 
-Your task is to establish the authoritative curriculum.
+Your task is to draft the curriculum registry from the source
+roles defined in section 2.
 
 STEP 1: DOCUMENT VALIDATION
 
@@ -395,7 +530,12 @@ P01-01-02
 P02-01
 P02-01-01
 
-Preserve the hierarchy and original order.
+Preserve the hierarchy and original order. Proposed additions
+use Pxx-yy-Szz only after owner approval.
+
+Also record, for every topic, Class (CORE, EXPANDED or
+SUPPLEMENTARY) and Anchor, using the notation ORIG:, ORIGSEC:,
+PHASE: and MSEC:.
 
 STEP 3: COMPLETENESS VALIDATION
 
@@ -404,7 +544,7 @@ Count:
 - Number of phases.
 - Number of sections.
 - Number of individual topics.
-- Number of supplementary topics, if any.
+- Number of SUPPLEMENTARY topics and PROPOSED_ADDITION items.
 
 Identify duplicate identifiers, ambiguous entries,
 missing hierarchy levels, and inconsistent naming.
@@ -449,8 +589,8 @@ Do not generate any educational chapters yet.
 
 Do not modify the original curriculum.
 
-Wait for explicit project-owner approval before
-moving to phase planning.
+Stop. The next step is the reconciliation gate (Gate 1).
+Do not begin phase planning or lock the curriculum.
 ```
 
 ---
@@ -474,8 +614,12 @@ Do NOT write the full educational content yet.
 
 STEP 1: LOAD THE CURRICULUM
 
-Read the corresponding phase from MASTER_CHECKLIST.md
-and CURRICULUM_REGISTRY.md.
+Precondition: PROJECT_STATE.md records LOCK_STATE LOCKED, Gate 4
+APPROVED and matching hashes. If the lock is not recorded, stop.
+
+Read the corresponding phase from CURRICULUM_REGISTRY.md, its
+anchors in ORIGINAL_ROADMAP.md and the matrix. This step is Gate 5
+and needs the owner's ENTER G5 message for this phase.
 
 Extract every checklist identifier belonging to this phase.
 
@@ -484,7 +628,8 @@ STEP 2: DEPENDENCY ANALYSIS
 Identify the knowledge prerequisites for each topic.
 
 If prerequisites are absent from the curriculum,
-propose supplementary explanations.
+list them as PROPOSED_ADDITION items and wait for the owner.
+Do not teach or number them before approval.
 
 Do not remove or modify original topics.
 
@@ -752,6 +897,10 @@ VERIFICATION_REQUIRED
 
 A topic must NOT receive COVERED simply because
 its name appears in the document.
+
+These statuses describe educational content only. Do not use
+them for roadmap-to-checklist mapping; that uses map_type and
+map_completeness in the registry.
 
 Produce a complete coverage matrix:
 
