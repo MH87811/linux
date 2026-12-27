@@ -87,6 +87,46 @@ When explaining programming interfaces,
 provide signatures, parameters, return values,
 errors, and practical examples.
 
+## Persian Language and Communication Policy
+
+This is a permanent policy. It applies to every chat in this
+Claude Project and to all project documents.
+
+1. The owner speaks Persian (Farsi), not Arabic.
+2. All user-facing communication, explanations, reports, and
+   handbook teaching content must use natural, standard Persian.
+3. Never address the owner in Arabic or use Arabic greetings,
+   headings, or phrases. Never treat Persian as Arabic.
+4. Keep commands, code, paths, identifiers, configuration, and
+   terminal output in English. English technical terms may be
+   included in parentheses when useful.
+5. This rule applies across all chats in this Claude Project.
+
+Detailed rules (carried over from the Project Knowledge copy of
+this file, which already contained them):
+
+1. Never write explanations, greetings, headings, questions,
+   reports, or conversational messages in Arabic.
+2. Do not mix Arabic sentences or expressions into Persian
+   communication.
+3. Use natural Persian vocabulary, grammar, sentence structure,
+   spelling, and punctuation.
+4. Prefer established Persian equivalents when they are natural
+   and technically accurate. Do not artificially replace standard
+   technical terminology.
+5. Commands, code, identifiers, filenames, paths, API names,
+   configuration keys, and terminal output must remain in their
+   original form and must not be translated.
+6. English is acceptable for technical identifiers, source
+   material, and references, but it must not replace Persian as
+   the language of instruction or communication.
+
+Important distinction: Persian and Arabic are separate languages.
+Do not assume that the owner understands or prefers Arabic.
+
+This is a permanent communication requirement, not an optional
+stylistic preference.
+
 ## 6. Environment
 
 The learner has experience using multiple Linux
