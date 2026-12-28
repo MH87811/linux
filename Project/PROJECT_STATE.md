@@ -2,12 +2,12 @@
 
 # Linux Engineering: Complete Study Series — Project State
 
-- **آخرین به‌روزرسانی:** 2026-12-03
+- **آخرین به‌روزرسانی:** 2026-12-28
 - **مرحله:** `G3_REGISTRY_FINALIZATION_COMPLETED_PENDING_OWNER_APPROVAL`
 - **وضعیت قفل:** `LOCK_STATE: UNLOCKED`
 - **شاخهٔ کاری:** `approved/curriculum-reconciliation`
 - **commit مبنا:** `0db0289ebcdd8aaf4cfe70880324b48af44b634d`
-- **آخرین commit محتوا (پیش از commit این فایل):** `66c8139c5da773c79d38523a8186da37b6a9f241`
+- **آخرین commit محتوا (پیش از commit این فایل):** `9b8a942a14a33fd328fd4b33f39f5e67ce5f0ecb`
 - **فاز فعال برای تولید محتوا:** هیچ‌کدام
 - **محتوای آموزشی تولیدشده:** ندارد
 - **وضعیت یادگیری همهٔ 891 موضوع:** `NOT_STARTED`
@@ -30,14 +30,14 @@
 
 ## ۲. دفتر هش‌ها (Hash Ledger)
 
-هش‌ها برای محتوای شاخه در commit `66c8139c5da773c79d38523a8186da37b6a9f241` محاسبه شده‌اند. اگر هر فایل با هش خود نخواند، تأیید دروازهٔ مربوط و دروازه‌های بعدی `INVALIDATED` می‌شود. `PROJECT_STATE.md` خود در دفتر نیست.
+هش‌ها برای محتوای شاخه در commit `9b8a942a14a33fd328fd4b33f39f5e67ce5f0ecb` محاسبه شده‌اند. اگر هر فایل با هش خود نخواند، تأیید دروازهٔ مربوط و دروازه‌های بعدی `INVALIDATED` می‌شود. `PROJECT_STATE.md` خود در دفتر نیست.
 
 | فایل | SHA-256 | نقش |
 |---|---|---|
 | `Project/ORIGINAL_ROADMAP.md` | `b0120428358a85221f68e76a5edb24e42c6386093de495687ec14b59c04503e2` | رودمپ اصلی (بدون تغییر) |
 | `Project/MASTER_CHECKLIST.md` | `36dc59d9b92a2f592ceaeef1315530b7e3fb48ad8c95bf67eda70f44f662e5b4` | چک‌لیست تفصیلی (بدون تغییر) |
 | `Project/LEARNING_STANDARDS.md` | `55312690aa2e6181f06e09fd51b444f52b4346d79b6955a39efbdffd965d30b3` | استانداردها (بدون تغییر) |
-| `Project/PROJECT_CONTEXT.md` | `20711f6a1118e81f5a3b338cbbd21cd40840bba20b49c316dff17f5d9221218d` | زمینه (§8 اصلاح شد) |
+| `Project/PROJECT_CONTEXT.md` | `277c8284fb06990dfc1635b033168b2fa24e94f9613f15bb8c155989c5fd512d` | زمینه (§8 و سیاست زبان فارسی اصلاح شد) |
 | `Project/CURRICULUM_REGISTRY.md` | `3b54ae8231054fd8f13fee2f0a03c00ac5c713c14fd9978d0d0b9661e61f07a4` | رجیستری |
 | `Project/TOPIC_CLASSIFICATION_MATRIX.md` | `012778baae594224d8b16ae6a3c0e58502f8c74dc63e824e594fbbeb640fa7dd` | ماتریس (خوانا) |
 | `Project/TOPIC_CLASSIFICATION_MATRIX.csv` | `4c5df49ffccc14c14a7fc88a3683b5586217adf68029b9b4382698e31114455b` | ماتریس (منبع حقیقت) |
