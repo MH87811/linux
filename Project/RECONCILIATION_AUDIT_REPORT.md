@@ -1,6 +1,8 @@
 # RECONCILIATION_AUDIT_REPORT.md
 
 # گزارش ممیزی مرحلهٔ دوم: تطبیق برنامهٔ درسی (Curriculum Reconciliation Audit)
+> **یادداشت (2026-12-03):** این گزارش به‌عنوان سابقهٔ ممیزی بدون تغییر متن حفظ شده است. طبق تصمیم‌های مصوب DC-03، DC-04، DC-09 و DC-10، بخش ۲.۳، جدول بخش ۳ (برچسب‌های `COVERED*`)، بخش ۵.۳ و بخش ۶ توسط `CURRICULUM_CORRECTION_AUDIT.md` اصلاح شده‌اند و برچسب‌های `COVERED*` منسوخ‌اند. مرجع جاری نگاشت 198 موضوع اصلی ضمیمهٔ B در `CURRICULUM_REGISTRY.md` و مرجع طبقه‌بندی `TOPIC_CLASSIFICATION_MATRIX.*` است.
+
 
 - **تاریخ:** 2026-11-30
 - **وضعیت:** `DRAFT_PENDING_OWNER_APPROVAL`
