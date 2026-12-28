@@ -3,7 +3,7 @@
 # Linux Engineering: Complete Study Series — Project State
 
 - **آخرین به‌روزرسانی:** 2026-12-28
-- **مرحله:** `G3_REGISTRY_FINALIZATION_COMPLETED_PENDING_OWNER_APPROVAL`
+- **مرحله:** `G3_APPROVED_AWAITING_ENTER_G4`
 - **وضعیت قفل:** `LOCK_STATE: UNLOCKED`
 - **شاخهٔ کاری:** `approved/curriculum-reconciliation`
 - **commit مبنا:** `0db0289ebcdd8aaf4cfe70880324b48af44b634d`
@@ -20,13 +20,13 @@
 |---|---|---|
 | G1 Curriculum reconciliation | `APPROVED` (`PRE_PROTOCOL`) | ماتریس، `RECONCILIATION_AUDIT_REPORT.md` و `CURRICULUM_CORRECTION_AUDIT.md` تولید و با تأیید G2 مالک پذیرفته شدند؛ توکن `APPROVE G1` وجود ندارد چون پروتکل آن زمان تعریف نشده بود |
 | G2 Explicit owner approval | `APPROVED` (`PRE_PROTOCOL`) | `Project/OWNER_DECISIONS.md`: `Status: APPROVED`، `Approval: OWNER_APPROVED`، تاریخ 2026-12-03 و تأیید DC-01 تا DC-15؛ commit مبنا `0db0289ebcdd8aaf4cfe70880324b48af44b634d`؛ توکن `APPROVE G2` وجود ندارد (پیش از پروتکل) |
-| G3 Registry finalization | `COMPLETED_PENDING_APPROVAL` | اجرا با دستور صریح مالک «Execute Approved Curriculum Reconciliation» (2026-12-03)؛ اعتبارسنجی در بخش ۴؛ منتظر پیام مالک `APPROVE G3 @<commit7>` |
+| G3 Registry finalization | `APPROVED` | توکن مالک (عین پیام، 2026-12-28): `APPROVE G3 @a584ccb`؛ commit کامل `a584ccbc41ca089b48976742c8c940cacc79d977` که با HEAD شاخه برابر بود. پیش از ثبت، دفتر هش 11/11 معتبر و اعتبارسنجی 10/10 پاس بود. آخرین تغییر محتوای governed در `9b8a942a14a33fd328fd4b33f39f5e67ce5f0ecb` است. تأیید به commit نام‌برده وابسته است |
 | G4 Curriculum lock | `NOT_ENTERED` | نیازمند `ENTER G4` و سپس `LOCK @<commit7> registry=<12hex>` |
 | G5 Phase planning | `NOT_ENTERED` | شروع نشده |
 | G6 Phase-plan approval | `NOT_ENTERED` | شروع نشده |
 | G7 Content production | `NOT_ENTERED` | شروع نشده |
 
-اعتبار تأیید G1 و G2 صراحتاً پیش از پروتکل است (OI-11). تأیید G3 منتظر مالک است؛ تا آن زمان ورود به G4 مجاز نیست.
+اعتبار تأیید G1 و G2 صراحتاً پیش از پروتکل است (OI-11). G3 با توکن بالا تأیید شد. ورود به G4 خودکار نیست و فقط با پیام جدای مالک `ENTER G4` ممکن است؛ تا آن زمان G4 در وضعیت `NOT_ENTERED` می‌ماند و `LOCK_STATE` همچنان `UNLOCKED` است.
 
 ## ۲. دفتر هش‌ها (Hash Ledger)
 
@@ -100,9 +100,8 @@
 | OI-08 | PA-1..PA-6 در انتظار تأیید مستقل؛ بدون شناسهٔ S | NO |
 | OI-09 | `Necessity` از پیشنهاد ممیزی؛ دامنهٔ P12-01-02 و P12-01-07 تعریف‌نشده | OWNER_DECIDES |
 | OI-10 | اطمینان M بازبینی DC-03 تا تأیید مالک | OWNER_DECIDES |
-| OI-11 | تأیید G1/G2 پیش از پروتکل؛ G3 منتظر تأیید | YES |
+| OI-11 | تأیید G1/G2 پیش از پروتکل (باقی)؛ G3 در 2026-12-28 تأیید شد | OWNER_DECIDES |
 
 ## ۷. گام بعدی
 
-مالک تغییرات شاخهٔ `approved/curriculum-reconciliation` را بازبینی می‌کند. تأیید G3 با پیام `APPROVE G3 @<commit7>` ثبت می‌شود. Curriculum Lock یک دروازهٔ مستقل است و نیازمند `ENTER G4` و سپس `LOCK` است. Phase Planning شروع نشده و تا پایان G4 مجاز نیست.
-
+G3 تأیید شده است. Curriculum Lock دروازهٔ مستقل G4 است و نیازمند پیام `ENTER G4` و سپس `LOCK @<commit7> registry=<12hex>` است. طبق پروتکل، ورود به G4 مستلزم معتبربودن هش‌ها و نبودن مورد باز با مانع قفل است؛ در حال حاضر OI-01 (Project Instructions) مانع قفل است. Phase Planning شروع نشده و تا پایان G4 مجاز نیست.
